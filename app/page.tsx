@@ -28,13 +28,13 @@ const TYPE_SCALE = [
 
 const PALETTE = [
   {
-    hex: "#000000 ⇄ #1233C7",
+    hex: "#1233C7 ⇄ #000000",
     role: "STRUCTURE",
     bg: "var(--brutal-black)",
     fg: "var(--brutal-white)",
   },
   {
-    hex: "#FFFFFF ⇄ #F7F6F1",
+    hex: "#F7F6F1 ⇄ #FFFFFF",
     role: "VOID",
     bg: "var(--brutal-white)",
     fg: "var(--brutal-black)",
@@ -54,7 +54,7 @@ export default function Home() {
           UTILITY IS THE ONLY AESTHETIC.
         </p>
         <p className="text-[13px] font-bold uppercase mb-8" style={{ color: "var(--brutal-blue)" }}>
-          PRIMARY INK IS SWAPPABLE — #000000 ⇄ COBALT #1233C7. PRESS &quot;C&quot; OR USE THE INK CONTROL, BOTTOM RIGHT.
+          PRIMARY INK IS SWAPPABLE — COBALT #1233C7 ⇄ #000000. PRESS &quot;C&quot; OR USE THE INK CONTROL, BOTTOM RIGHT.
         </p>
 
         <h2 className="text-[32px] font-bold uppercase mb-4">

@@ -12,9 +12,9 @@ export const metadata: Metadata = {
   description: "Utility is the only aesthetic.",
 }
 
-// Runs before hydration so the stored ink (black/cobalt) paints on first
+// Runs before hydration so the stored ink (cobalt/black) paints on first
 // frame instead of flashing the default and then swapping.
-const INK_BLOCKING_SCRIPT = `(function(){try{if(localStorage.getItem("brutal-ink")==="cobalt"){document.documentElement.dataset.ink="cobalt"}}catch(e){}})();`
+const INK_BLOCKING_SCRIPT = `(function(){try{if(localStorage.getItem("brutal-ink")==="black"){document.documentElement.dataset.ink="black"}}catch(e){}})();`
 
 export default function RootLayout({
   children,

@@ -142,15 +142,15 @@
    ============================================================ */
 :root {
   /* Primary structure ink + its paper ground. Default pairing is the
-     brutalist #000/#fff; [data-ink="cobalt"] repins both to the Cobalt
-     Systems Modernism tokens (design.md §2: ink-cobalt / paper-white). */
+     Cobalt Systems Modernism tokens (design.md §2: ink-cobalt / paper-white);
+     [data-ink="black"] repins both to the brutalist #000/#fff. */
   --ink-black: #000000;
   --ink-cobalt: #1233c7;
   --paper-white-pure: #ffffff;
   --paper-white-warm: #f7f6f1;
 
-  --brutal-black: var(--ink-black);
-  --brutal-white: var(--paper-white-pure);
+  --brutal-black: var(--ink-cobalt);
+  --brutal-white: var(--paper-white-warm);
   --brutal-red: #ff0000;    /* alerts / destructive — active states only */
   --brutal-green: #00ff00;  /* terminal data streams — active states only */
   --brutal-blue: #0000ee;   /* raw hyperlink blue */
@@ -171,9 +171,9 @@
 /* Primary ink swap. Toggle with the ⌘-free "C" hotkey or the on-screen
    INK control (components/ink-toggle.tsx). See design.md for the source
    two-ink system this borrows from. */
-[data-ink="cobalt"] {
-  --brutal-black: var(--ink-cobalt);
-  --brutal-white: var(--paper-white-warm);
+[data-ink="black"] {
+  --brutal-black: var(--ink-black);
+  --brutal-white: var(--paper-white-pure);
 }
 
 * {
