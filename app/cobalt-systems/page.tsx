@@ -19,6 +19,19 @@ const POSTER_META = [
 
 const STEPS = [5, 4, 3, 2, 1, 0]
 
+const SIGNAL_COLORS = [
+  { hex: "#FF0000", role: "ALERT", rule: "ACTIVE STATES ONLY" },
+  { hex: "#00FF00", role: "DATA", rule: "ACTIVE STATES ONLY" },
+  { hex: "#0000EE", role: "LINK", rule: "LINKS ONLY" },
+]
+
+const UI_CHECKLIST = [
+  "ONLY INK + SIGNAL COLOR ON SCREEN",
+  "EVERY CORNER SQUARE, EVERY SURFACE FLAT",
+  "EVERY STATE CHANGE IS ONE FRAME, NO EASING",
+  "NATIVE CONTROLS, NOT CUSTOM-SKINNED ONES",
+]
+
 export default function CobaltSystemsPage() {
   return (
     <main className="bg-white text-black max-w-5xl mx-auto px-4">
@@ -158,7 +171,7 @@ export default function CobaltSystemsPage() {
           </div>
         </div>
 
-        <h2 className="text-[24px] font-bold uppercase mb-3">ANTI-DRIFT CHECKLIST</h2>
+        <h2 className="text-[24px] font-bold uppercase mb-3">GRAPHICS ANTI-DRIFT CHECKLIST</h2>
         <div className="brutal-border mb-8">
           {[
             "EXACTLY TWO INKS ON SCREEN",
@@ -176,8 +189,70 @@ export default function CobaltSystemsPage() {
           ))}
         </div>
 
+        {/* UI APPLICATION MODE */}
+        <h2 className="text-[32px] font-bold uppercase mb-2">UI APPLICATION MODE</h2>
+        <p className="text-[13px] font-bold uppercase mb-4">
+          THE SAME LAW, PIXEL-NATIVE. ONE FUNCTIONAL EXCEPTION TO THE TWO-INK RULE: SIGNAL COLOR —
+          FIXED, NON-SWAPPABLE, NEVER DECORATIVE.
+        </p>
+        <div className="grid grid-cols-3 gap-4 mb-8">
+          {SIGNAL_COLORS.map((c) => (
+            <div key={c.hex} className="brutal-border">
+              <div
+                className="h-16 flex items-center justify-center font-bold text-[13px]"
+                style={{ background: c.hex, color: c.hex === "#00FF00" ? "#000000" : "#FFFFFF" }}
+              >
+                {c.hex}
+              </div>
+              <div className="border-t-2 border-black p-2 text-[13px] font-bold uppercase">
+                {c.role}
+                <br />
+                {c.rule}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <p className="text-[13px] font-bold uppercase mb-3">
+          COMPONENT STATES — DEFAULT, HOVER = INVERT, ACTIVE = RED, DISABLED = STRUCK THROUGH AT FULL OPACITY.
+        </p>
+        <div className="brutal-border p-6 mb-8">
+          <div className="flex flex-wrap gap-3">
+            <button type="button" className="brutal-btn">DEFAULT</button>
+            <button type="button" className="brutal-btn bg-black text-white">HOVER = INVERT</button>
+            <button
+              type="button"
+              className="brutal-btn"
+              style={{
+                background: "var(--brutal-red)",
+                color: "var(--brutal-white)",
+                borderColor: "var(--brutal-red)",
+              }}
+            >
+              ACTIVE = RED
+            </button>
+            <button type="button" className="brutal-btn opacity-100 line-through" disabled>
+              DISABLED
+            </button>
+          </div>
+        </div>
+
+        <h2 className="text-[24px] font-bold uppercase mb-3">UI ANTI-DRIFT CHECKLIST</h2>
+        <div className="brutal-border mb-8">
+          {UI_CHECKLIST.map((c, i) => (
+            <div
+              key={c}
+              className={`flex items-center gap-3 p-3 text-[13px] font-bold uppercase ${i > 0 ? "border-t-2 border-black" : ""}`}
+            >
+              <span className="border-2 border-black w-5 h-5 shrink-0" />
+              {c}
+            </div>
+          ))}
+        </div>
+
         <p className="text-[13px] font-bold uppercase mb-8">
-          FULL SPEC: <code className="border-2 border-black px-1">/design.md</code> AT THE REPOSITORY ROOT.
+          FULL SPEC: <code className="border-2 border-black px-1">/design.md</code> AT THE REPOSITORY ROOT —
+          §1–13 GRAPHICS, §14–19 UI.
         </p>
       </section>
 

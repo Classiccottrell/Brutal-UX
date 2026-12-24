@@ -6,6 +6,8 @@ A strict two-colour graphic system combining Swiss information design, brutalist
 
 This document is the source of truth for image generation and manual composition. When a prompt conflicts with these rules, these rules win unless the prompt explicitly declares an exception.
 
+Sections 1–13 govern static graphics output and are unchanged by the addition below — existing prompts, references, and tooling that cite them by number (`product.md`, `image-prompts.md`) stay valid. §14 onward extends the same two-ink, flat-reproduction, Swiss-hierarchy discipline to the system's second surface: the live, interactive UI this design language also ships as (the Brutal UX / Cobalt Systems site). Graphics and UI share one visual law; they differ only where the medium forces it — screen pixels instead of print units, a monospace type family instead of a grotesk one, and a narrow, functional exception to the two-colour rule for things a static poster never has to do (signal a link, an alert, a disabled control).
+
 ────────
 
 1. Style invariants
@@ -21,6 +23,8 @@ Every output must preserve all seven invariants:
 7. Disciplined density: choose either a sparse study or a dense technical poster. Do not average the two.
 
 If an image breaks two or more invariants, it is outside the system even if it is blue and white.
+
+These seven invariants are written for static graphics and are binding as written for that surface. §14 carries all seven into the interactive UI, with one declared exception to invariant 1 (functional signal color — see §15) that a still image never needs and a working interface cannot do without.
 
 ────────
 
@@ -72,6 +76,8 @@ Typography
 ────────
 
 3. Composition modes
+
+This section governs Graphics Mode only — static image generation and manual composition. For the interactive UI implementation of this system, skip to §14.
 
 Select exactly one mode before generating. Both modes share the invariants and tokens above.
 
@@ -304,23 +310,158 @@ These changes require a declared exception because they alter the identity:
 • Texture received a budget and a purpose. This blocks generic grunge and multi-effect noise.
 • Composition received measurable constraints. Margins, negative-space ranges, subject scale, and hierarchy can now be checked.
 • A rejection checklist was added. The system can be evaluated consistently instead of relying on a vague feeling of similarity.
+• The system was extended to a second surface. §14–19 give the same discipline a pixel-native, interactive form — UI tokens, component anatomy, an interaction law, and a UI-specific anti-drift checklist — without touching the wording or numbering of the graphics sections above.
 
 ────────
 
 12. Short directive for agents
 
 ```text
-Follow design.md as a constraint system, not a mood board. First select one composition mode. Preserve the exact two-ink palette, one dominant subject, Swiss grid hierarchy, flat reproduction, and the texture budget. Prefer subtraction when uncertain. Never combine all reference techniques in one output. Before delivery, run the anti-drift checklist and reject any result that fails Gate 1.
+Follow design.md as a constraint system, not a mood board. First decide which surface you are building for: a static graphic (§§1–13) or an interactive UI (§14–19) — the two are not interchangeable past the shared invariants. For graphics: select one composition mode, preserve the exact two-ink palette, one dominant subject, Swiss grid hierarchy, flat reproduction, and the texture budget; prefer subtraction when uncertain; never combine all reference techniques in one output; before delivery, run the anti-drift checklist (§9) and reject any result that fails Gate 1. For UI: use the UI tokens and component anatomy in §15–16 exactly, obey the interaction law in §17 (no easing, no gradient of emphasis, binary states only), and run the UI anti-drift checklist (§19) before shipping.
 ```
 
 ────────
 
 13. Model syntax cheat sheet
 
-Per-engine translation of the master prompt blocks in Section 7. Same constraint system, different surface syntax.
+Graphics Mode only — these are image-generation engines, not UI tooling. Per-engine translation of the master prompt blocks in Section 7. Same constraint system, different surface syntax.
 
 | Engine | Strategy | Parameters |
 |---|---|---|
 | Midjourney v6 | Use the compact token block (§7A). Lean on hard boundary and texture keywords. | `--v 6.1 --style raw --ar 2:3 --stylize 150` (low stylize preserves graphic rigidity) |
 | Flux.1 (Dev) | Use the natural-language master block (§7B). Spell out spatial relationships explicitly. | High spatial detail, natural language; instruct literal in-image text explicitly rather than relying on the model to typeset it. |
 | DALL-E 3 | Use the natural-language master block (§7B). Call the medium "graphic design" or "risograph print," not "photorealistic." | Explicitly request "flat screenprint reproduction" and "ordered dither," and append the negative block (§7C) as excluded qualities. |
+
+────────
+
+14. UI Application Mode
+
+Sections 14–19 are the second surface this system governs: a live, interactive interface (the Brutal UX / Cobalt Systems site), not a still image. Nothing here is speculative — every token and component described is already implemented in `app/globals.css` and the shared components it styles. Treat this section as documentation of a built, shipping system, not a proposal.
+
+What UI Mode keeps from Graphics Mode, unchanged:
+
+• The two-ink law as the default posture: one structure ink, one paper ground, swappable as a pair (§15).
+• Hard geometry, flat reproduction: zero border-radius, zero box-shadow, zero text-shadow, enforced globally, not per-component.
+• Swiss hierarchy: a small, fixed type scale with strong size contrast and no in-between sizes (§15).
+• Disciplined density: no decorative elements, no filler — every element on screen does one job.
+
+What UI Mode changes, because the medium forces it, and why that is not drift:
+
+• Units are screen pixels, not the abstract print unit `u` from §2. A poster's grid describes proportion on a page that can be printed at any size; an interface's grid describes real, fixed CSS values (`border: 2px solid`, `max-w-5xl`). Converting one to the other would lose exactly the precision both systems exist to guarantee.
+• Typography is monospace, not the grotesk/Univers-class sans of §2. Graphics typography is chosen for a printed or rendered poster read from a distance; UI typography is chosen for a dense, data-literal, keyboard-operated interface, where a monospace face keeps numerals and labels aligned in tables and ledgers. Both choices serve the same Swiss-hierarchy goal through the medium-appropriate typeface.
+• A third kind of color is permitted, narrowly: functional signal color (§15). A still image never needs to mark a destination different from body text, or distinguish "this is broken" from "this is fine" without words. A working interface does, constantly. The exception is scoped tightly — three fixed, non-swappable roles, never used decoratively, never layered — specifically so it does not become a loophole back into an arbitrary palette.
+
+Select nothing before starting UI work the way Graphics Mode requires selecting a composition mode — there is one UI system, not several. Apply §15–18 directly; verify with §19.
+
+────────
+
+15. UI Design Tokens
+
+Ink pair (the swappable two-ink system; `[data-ink]` on the document root selects the pair, default is cobalt):
+
+|Token              |Value     |Role                                                  |
+|-------------------|----------|-------------------------------------------------------|
+|`--ink-black`      |`#000000` |Structure ink, `[data-ink="black"]` variant            |
+|`--ink-cobalt`     |`#1233C7` |Structure ink, default — the exact `ink-cobalt` token from §2|
+|`--paper-white-pure`|`#FFFFFF`|Paper ground, pairs with black ink                     |
+|`--paper-white-warm`|`#F7F6F1`|Paper ground, default — the exact `paper-white` token from §2|
+
+`--brutal-black` and `--brutal-white` are the live aliases every component actually renders through; they resolve to one of the two pairs above depending on `[data-ink]`. Toggle with the "C" hotkey or the on-screen INK control. This is the one pair that swaps — never introduce a third structure/ground option.
+
+Functional signal color (the declared exception to invariant 1, see §14 — fixed, non-swappable, never decorative, never combined with each other on the same element):
+
+|Token         |Value     |Role                                                      |Rule                          |
+|--------------|----------|-----------------------------------------------------------|-------------------------------|
+|`--brutal-red`|`#FF0000` |Alert, destructive, active/pressed state                   |Active states only — never a resting color|
+|`--brutal-green`|`#00FF00`|Data, terminal/live-stream readouts                        |Active states only — never a resting color|
+|`--brutal-blue`|`#0000EE`|Hyperlinks                                                  |Links only — the classic raw web blue, untouched by the ink toggle|
+
+If a design needs a fourth signal color, it does not belong in this system — reuse one of the three above or remove the thing that needed it.
+
+Typography — monospace only (`ui-monospace, "SF Mono", Menlo, Consolas, monospace`), uppercase, bold for display/section/heading tiers:
+
+|Tier    |Size  |
+|--------|------|
+|Display |48px  |
+|Section |32px  |
+|Heading |24px  |
+|Body    |16px  |
+|Label   |13px  |
+
+No in-between sizes. A component either matches one of these five tiers or it is the wrong size.
+
+Line and border (screen-pixel equivalents of the §2 rule system):
+
+|Weight        |Value|Use                                   |
+|--------------|-----|----------------------------------------|
+|Standard rule |2px  |Borders, table rules, input frames      |
+|Heavy rule    |3px  |Section dividers (`.brutal-divider`) only|
+
+Radius, shadow, motion — forced to zero globally, not opt-in per component: `border-radius: 0`, `box-shadow: none`, `text-shadow: none`, `transition: none`, `animation-duration: 0s`. The one sanctioned exception is the alert flash (§17), which is a binary `steps(1)` toggle, not an eased animation, and therefore does not violate the zero-gloss law — it never produces an in-between frame.
+
+────────
+
+16. UI Component Anatomy & States
+
+Buttons (`.brutal-btn`): bordered, flat, uppercase, bold. Default = paper ground / structure ink. Hover = full invert (structure ink fill, paper ink text) — never a tint or an opacity change. Active = red fill (`--brutal-red`), the one moment a non-ink color is allowed to cover a whole control. Disabled = struck through at full opacity. Brutal law rejects the soft, greyed-out disabled convention: a disabled control should be loud and unambiguous, not quietly faded.
+
+Inputs (`.brutal-input`): bordered, flat, paper ground. Focus = a thick outline at full border weight, never a soft glow or colored ring.
+
+Selection: native checkboxes and native `<select>` elements only. No custom-skinned dropdowns, switches, or multi-selects — the same anti-ornament invariant that forbids decorative icons in a graphic (§1) forbids re-skinning a control the platform already renders correctly.
+
+Tables: every cell ruled at the standard 2px weight (`.brutal-border` per cell or table-wide `border-collapse`), header row uppercase and bold, no zebra striping or hover highlight beyond the ink system's own contrast.
+
+Structural utilities: `.brutal-border` (2px frame around a block), `.brutal-divider` (3px top rule, section breaks only — do not use it as a generic horizontal rule).
+
+────────
+
+17. UI Interaction Law — Slapstick Cause-and-Effect
+
+Input produces consequence in the same frame. No debounce used as a politeness device, no loading shimmer standing in for a result that is actually ready to compute instantly.
+
+Every interactive state is a binary swap, not a gradient of emphasis: a button is either default or inverted, never "slightly emphasized." Hover and active are discrete states with hard edges between them, matching the flat-reproduction invariant's ban on soft transitions in graphics (§1, §5).
+
+Two feedback devices are allowed to be loud, because loud is still instant and still reversible, not gradual:
+
+• Full-surface inversion (`filter: invert(1)` on the document root) as an all-or-nothing consequence device.
+• The hard alert flash (`.brutal-alert`, §15) — a `steps(1)` square-wave toggle between red and structure ink, never a fade.
+
+Neither device animates in the conventional sense: both jump between exactly two states with no interpolated frame between them.
+
+────────
+
+18. UI Grid & Responsive Rules
+
+One primary column by default, inside a fixed-width container (`max-w-5xl` for most surfaces, `max-w-6xl` for text-dense ones), with a consistent outer margin (`px-4`). This is the screen analogue of the §2 outer-margin rule, expressed in a real container width instead of an abstract unit.
+
+Multi-column layout is reserved for grouping like components (a card grid, a token swatch pair, a type-scale table) and always collapses to one column below the medium breakpoint (`md:grid-cols-2` / `-3` / `-4`, no column count above 4). This is not the poster's fixed 6-column/12-column grid from §2 — that grid describes proportion on a composed, static page; UI layout describes a container that must still work at phone width, so it is intentionally simpler and collapses rather than shrinking proportionally.
+
+────────
+
+19. UI Anti-Drift Checklist
+
+Run this before shipping any UI change, the way §9 gates a graphic before delivery.
+
+Gate 1 — Immediate rejection
+
+• Is every visible corner square — no rounded corners anywhere, including on hover or focus?
+• Is every surface flat — no box-shadow, no text-shadow, no gradient fill?
+• Does the only non-ink color on screen belong to one of the three fixed signal roles (§15), and is it used functionally (alert, data, link) rather than decoratively?
+• Does every state change (hover, active, focus, disabled) happen in exactly one frame, with no eased transition?
+
+If any answer is no, fix it before making smaller edits — the same subtraction-first instinct as Gate 1 in §9.
+
+Gate 2 — System fit
+
+• Does every text element match one of the five typography tiers in §15, at the correct weight and case?
+• Is every border and divider exactly 2px or 3px, with no other weight in use?
+• Is every form control a native or near-native element, not a custom-skinned one?
+• Is the disabled state struck-through at full opacity, not faded or greyed?
+
+Gate 3 — Reference fit
+
+• Could the new component sit in the existing `/cobalt-systems` component repository without looking like it came from a different system?
+• Does it use the ink variables (`--brutal-black` / `--brutal-white`) rather than a hardcoded black or white, so it repaints correctly when the ink is toggled?
+• Has any convention from a different, unrelated design system (soft shadows, rounded cards, muted greys, eased transitions) entered the component?
+
+Target score: all Gate 1 checks mandatory, at least 6 of 8 Gate 2/3 checks passed.
