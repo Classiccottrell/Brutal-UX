@@ -301,6 +301,14 @@ export default function StarkTextStudio() {
         </>
       ) : null}
 
+      <footer className="brutal-divider py-6 text-[13px] font-bold uppercase">
+        <Link href="/" className="underline mr-4" style={{ color: "var(--brutal-blue)" }}>/INDEX</Link>
+        <Link href="/netzero" className="underline mr-4" style={{ color: "var(--brutal-blue)" }}>/NETZERO</Link>
+        <Link href="/terminal-red" className="underline mr-4" style={{ color: "var(--brutal-blue)" }}>/TERMINAL-RED</Link>
+        <Link href="/validation" className="underline mr-4" style={{ color: "var(--brutal-blue)" }}>/VALIDATION</Link>
+        <Link href="/cobalt-systems" className="underline" style={{ color: "var(--brutal-blue)" }}>/COBALT-SYSTEMS</Link>
+      </footer>
+
       <style>{`
         .starktext-preview h1 { font-size: 32px; font-weight: 700; text-transform: uppercase; margin: 0 0 12px; }
         .starktext-preview h2 { font-size: 24px; font-weight: 700; text-transform: uppercase; margin: 16px 0 8px; }

@@ -305,6 +305,14 @@ export default function NetZero() {
       ) : (
         <LedgerScreen ledger={ledger} commit={commit} reset={reset} />
       )}
+
+      <footer className="brutal-divider py-6 text-[13px] font-bold uppercase">
+        <Link href="/" className="underline mr-4" style={{ color: "var(--brutal-blue)" }}>/INDEX</Link>
+        <Link href="/terminal-red" className="underline mr-4" style={{ color: "var(--brutal-blue)" }}>/TERMINAL-RED</Link>
+        <Link href="/starktext" className="underline mr-4" style={{ color: "var(--brutal-blue)" }}>/STARKTEXT</Link>
+        <Link href="/validation" className="underline mr-4" style={{ color: "var(--brutal-blue)" }}>/VALIDATION</Link>
+        <Link href="/cobalt-systems" className="underline" style={{ color: "var(--brutal-blue)" }}>/COBALT-SYSTEMS</Link>
+      </footer>
     </main>
   )
 }
