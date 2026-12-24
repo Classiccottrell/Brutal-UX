@@ -1,8 +1,6 @@
 "use client"
 
 import Link from "next/link"
-import { Comments } from "@/components/comments"
-import { PositionPinsLayer } from "@/components/comments/position-pins-layer"
 import { useEffect, useState } from "react"
 import { compileMarkdown, escapeHtml, slugify } from "@/components/starktext/markdown"
 import { buildRss, buildStandaloneHtml, type Post } from "@/components/starktext/export"
@@ -106,8 +104,7 @@ export default function StarkTextStudio() {
   const mode: View["kind"] = view.kind !== "INDEX" && active ? view.kind : "INDEX"
 
   return (
-    <main className="bg-white text-black max-w-6xl mx-auto px-4 pb-12 relative">
-      <PositionPinsLayer />
+    <main className="bg-white text-black max-w-6xl mx-auto px-4 pb-12">
       <header className="py-4 border-b-2 border-black flex flex-wrap items-baseline gap-4">
         <Link href="/" className="underline text-[13px] font-bold uppercase" style={{ color: "var(--brutal-blue)" }}>
           ← BRUTAL UX
@@ -304,12 +301,13 @@ export default function StarkTextStudio() {
         </>
       ) : null}
 
-      <section className="brutal-divider py-8">
-        <h2 className="text-[32px] font-bold uppercase mb-6">DISCUSSION</h2>
-        <div className="brutal-border max-h-[600px] overflow-y-auto">
-          <Comments />
-        </div>
-      </section>
+      <footer className="brutal-divider py-6 text-[13px] font-bold uppercase">
+        <Link href="/" className="underline mr-4" style={{ color: "var(--brutal-blue)" }}>/INDEX</Link>
+        <Link href="/netzero" className="underline mr-4" style={{ color: "var(--brutal-blue)" }}>/NETZERO</Link>
+        <Link href="/terminal-red" className="underline mr-4" style={{ color: "var(--brutal-blue)" }}>/TERMINAL-RED</Link>
+        <Link href="/validation" className="underline mr-4" style={{ color: "var(--brutal-blue)" }}>/VALIDATION</Link>
+        <Link href="/cobalt-systems" className="underline" style={{ color: "var(--brutal-blue)" }}>/COBALT-SYSTEMS</Link>
+      </footer>
 
       <style>{`
         .starktext-preview h1 { font-size: 32px; font-weight: 700; text-transform: uppercase; margin: 0 0 12px; }

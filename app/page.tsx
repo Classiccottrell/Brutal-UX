@@ -2,8 +2,6 @@ import Link from "next/link"
 
 import { Ledger } from "@/components/ledger"
 import { Repository } from "@/components/repository"
-import { Comments } from "@/components/comments"
-import { PositionPinsLayer } from "@/components/comments/position-pins-layer"
 
 const LENSES = [
   {
@@ -30,13 +28,13 @@ const TYPE_SCALE = [
 
 const PALETTE = [
   {
-    hex: "#000000 ⇄ #1233C7",
+    hex: "#1233C7 ⇄ #000000",
     role: "STRUCTURE",
     bg: "var(--brutal-black)",
     fg: "var(--brutal-white)",
   },
   {
-    hex: "#FFFFFF ⇄ #F7F6F1",
+    hex: "#F7F6F1 ⇄ #FFFFFF",
     role: "VOID",
     bg: "var(--brutal-white)",
     fg: "var(--brutal-black)",
@@ -48,8 +46,7 @@ const PALETTE = [
 
 export default function Home() {
   return (
-    <main className="bg-white text-black max-w-5xl mx-auto px-4 relative">
-      <PositionPinsLayer />
+    <main className="bg-white text-black max-w-5xl mx-auto px-4">
       {/* SECTION 01 — MANIFESTO & TOKENS */}
       <section className="py-8">
         <h1 className="text-[48px] font-bold uppercase leading-none">BRUTAL UX</h1>
@@ -57,7 +54,7 @@ export default function Home() {
           UTILITY IS THE ONLY AESTHETIC.
         </p>
         <p className="text-[13px] font-bold uppercase mb-8" style={{ color: "var(--brutal-blue)" }}>
-          PRIMARY INK IS SWAPPABLE — #000000 ⇄ COBALT #1233C7. PRESS &quot;C&quot; OR USE THE INK CONTROL, BOTTOM RIGHT.
+          PRIMARY INK IS SWAPPABLE — COBALT #1233C7 ⇄ #000000. PRESS &quot;C&quot; OR USE THE INK CONTROL, BOTTOM RIGHT.
         </p>
 
         <h2 className="text-[32px] font-bold uppercase mb-4">
@@ -118,16 +115,6 @@ export default function Home() {
         </h2>
         <h3 className="text-[24px] font-bold uppercase mb-6">THE NO-BULLSH*T LEDGER</h3>
         <Ledger />
-      </section>
-
-      {/* SECTION 04 — DISCUSSION */}
-      <section className="brutal-divider py-8">
-        <h2 className="text-[32px] font-bold uppercase mb-6">
-          SECTION 04 — DISCUSSION
-        </h2>
-        <div className="brutal-border max-h-[600px] overflow-y-auto">
-          <Comments />
-        </div>
       </section>
 
       <footer className="brutal-divider py-6 text-[13px] font-bold uppercase">

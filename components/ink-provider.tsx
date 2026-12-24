@@ -17,16 +17,16 @@ type InkContextValue = {
 const InkContext = React.createContext<InkContextValue | null>(null)
 
 function InkProvider({ children }: { children: React.ReactNode }) {
-  const [ink, setInkState] = React.useState<Ink>("black")
+  const [ink, setInkState] = React.useState<Ink>("cobalt")
   const [mounted, setMounted] = React.useState(false)
 
   // The blocking script in the document <head> already painted the stored
   // ink before hydration. This effect only brings React state in sync with
   // it — it must not write to the DOM/localStorage before it has read the
-  // real stored value, or it would flash the page back to "black" first.
+  // real stored value, or it would flash the page back to "cobalt" first.
   React.useEffect(() => {
     const stored = window.localStorage.getItem(STORAGE_KEY)
-    setInkState(stored === "cobalt" ? "cobalt" : "black")
+    setInkState(stored === "black" ? "black" : "cobalt")
     setMounted(true)
   }, [])
 
@@ -43,7 +43,7 @@ function InkProvider({ children }: { children: React.ReactNode }) {
   }, [])
 
   const toggleInk = React.useCallback(() => {
-    setInkState((current) => (current === "black" ? "cobalt" : "black"))
+    setInkState((current) => (current === "cobalt" ? "black" : "cobalt"))
   }, [])
 
   React.useEffect(() => {
